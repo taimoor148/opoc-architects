@@ -893,12 +893,12 @@ const types = [
   }
 
 
-  /* Keep the hero at its previous dimensions; adjust only the other sections */
+  /* Preserve the hero's existing size; adjust only the other sections */
   main > section.hero {
-    width: calc(100% - 4in);
-    min-height: calc(100svh - 4in);
-    margin: 2in auto;
-    border-radius: 28px;
+    width: calc(100% - 2in);
+    min-height: calc(100svh - 2in);
+    margin: 1in auto;
+    border-radius: 32px;
   }
   main > section:not(.hero) {
     width: calc(100% - 1in);
@@ -917,7 +917,7 @@ const types = [
   @media (max-width: 900px) {
     main > section.hero {
       width: calc(100% - 32px);
-      min-height: 78svh;
+      min-height: 82svh;
       margin: 16px auto;
     }
     main > section:not(.hero) {
@@ -929,7 +929,7 @@ const types = [
       width: calc(100% - 16px);
       min-height: 88svh;
       margin: 6px auto;
-      border-radius: 20px;
+      border-radius: 22px;
     }
     main > section:not(.hero) {
       width: calc(100% - 16px);
