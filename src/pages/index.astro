@@ -629,6 +629,60 @@ const types = [
     }
   }
 
+
+  /* centred section layout, wider hero, full-bleed first marquee, rounded sections */
+  .hero {
+    width: calc(100% - 2in);
+    min-height: calc(100svh - 2in);
+    margin: 1in auto;
+    text-align: center;
+  }
+  .hero-copy { display: flex; flex-direction: column; align-items: center; }
+  .hero-copy h1, .hero-copy p { margin-left: auto; margin-right: auto; }
+  .hero-copy h1 { max-width: 11ch; }
+  .hero-copy .btn.ghost { margin-left: 8px; }
+  .marquee {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    border-radius: 0;
+  }
+  main > section {
+    border-radius: 28px;
+    overflow: hidden;
+    text-align: center;
+  }
+  main > section .wrap { text-align: center; }
+  .intro {
+    justify-items: center;
+    text-align: center;
+  }
+  .intro h2, .intro dl { justify-self: center; }
+  .intro dl { justify-content: center; }
+  .intro .side { grid-column: 2; }
+  .cards { justify-content: center; }
+  .process .wrap, .quote, .cta { text-align: center; }
+  .process ol { text-align: center; }
+  .process ol li { display: flex; flex-direction: column; align-items: center; }
+  .quote form { max-width: 900px; margin-inline: auto; }
+  .show, .reveal, .reel { margin-left: auto; margin-right: auto; }
+  footer { text-align: center; justify-items: center; }
+  footer > div { align-self: start; }
+  @media (max-width: 900px) {
+    .hero { width: calc(100% - 32px); min-height: 82svh; margin: 16px auto; }
+  }
+  @media (max-width: 700px) {
+    .hero { width: calc(100% - 16px); min-height: 82svh; margin: 8px auto; }
+    .hero-copy .btn.ghost { margin-left: 0; }
+    main > section { border-radius: 20px; }
+    .intro { justify-items: center; }
+    .intro .side { grid-column: 1; justify-self: stretch; }
+    .intro dl { width: 100%; }
+    .process ol li { align-items: center; }
+    .marquee { width: 100vw; }
+  }
+
 </style>
 
 <script>
