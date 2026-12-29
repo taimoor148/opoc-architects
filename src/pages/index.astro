@@ -77,8 +77,8 @@ const types = [
         <a class="btn" href={wa}>Get a free consultation</a>
         <a class="btn ghost" href="#work">See our work</a>
       </div>
-      <div class="hero-pagination" aria-label="Project image progress">
-        {work.map((w, i) => <span style={`--slide-delay:${i * 6}s`} aria-hidden="true"><i></i></span>)}
+      <div class="hero-pagination" aria-label="Choose a featured project image">
+        {work.map((w, i) => <span class="hero-thumb" style={`--slide-delay:${i * 6}s`} aria-hidden="true"><img src={w.img} alt="" /><i></i></span>)}
       </div>
     </section>
 
@@ -709,10 +709,10 @@ const types = [
   }
 
 
-  /* Slim animated project progress markers outside the hero frame */
+  /* Compact project thumbnail rail beside the hero */
   .hero { overflow: visible; }
   .hero-slides {
-    inset: 10px;
+    inset: 14px;
     border-radius: 22px;
     overflow: hidden;
   }
@@ -728,54 +728,82 @@ const types = [
   .hero-pagination {
     position: absolute;
     z-index: 3;
-    right: -48px;
+    right: -78px;
     top: 50%;
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
-    gap: 11px;
-    padding: 14px 10px;
-    border: 1px solid #ffffff40;
-    border-radius: 30px;
-    background: #14181c55;
-    backdrop-filter: blur(12px);
+    gap: 9px;
+    padding: 9px;
+    border: 1px solid #ffffff35;
+    border-radius: 18px;
+    background: #111820aa;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 34px #0004;
   }
-  .hero-pagination span {
+  .hero-thumb {
+    position: relative;
     display: block;
-    width: 4px;
-    height: 27px;
+    width: 54px;
+    height: 54px;
     overflow: hidden;
-    border-radius: 10px;
-    background: #ffffff55;
+    border: 1px solid #ffffff55;
+    border-radius: 11px;
+    opacity: .48;
+    animation: hero-thumb-cycle 24s infinite;
+    animation-delay: var(--slide-delay);
   }
-  .hero-pagination i {
+  .hero-thumb img {
     display: block;
     width: 100%;
     height: 100%;
-    border-radius: inherit;
-    background: #ffc928;
-    transform: scaleY(0);
-    transform-origin: top;
-    animation: hero-marker-cycle 24s infinite;
-    animation-delay: var(--slide-delay);
-    box-shadow: 0 0 12px #ffc92899;
+    object-fit: cover;
+    transform: scale(1.04);
   }
-  @keyframes hero-marker-cycle {
-    0%, .833% { transform: scaleY(0); opacity: .3; }
-    1.667%, 24.167% { transform: scaleY(1); opacity: 1; }
-    25%, 100% { transform: scaleY(0); opacity: .3; }
+  .hero-thumb i {
+    position: absolute;
+    inset: 0;
+    border: 2px solid #ffc928;
+    border-radius: inherit;
+    opacity: 0;
+    box-shadow: inset 0 0 0 1px #14181c66, 0 0 14px #ffc92855;
+  }
+  @keyframes hero-thumb-cycle {
+    0%, .833% { opacity: .48; transform: scale(.96); }
+    1.667%, 24.167% { opacity: 1; transform: scale(1.06); }
+    25%, 100% { opacity: .48; transform: scale(.96); }
+  }
+  .hero-thumb i {
+    animation: hero-thumb-border 24s infinite;
+    animation-delay: var(--slide-delay);
+  }
+  @keyframes hero-thumb-border {
+    0%, .833%, 25%, 100% { opacity: 0; }
+    1.667%, 24.167% { opacity: 1; }
   }
   @media (max-width: 900px) {
-    .hero-pagination { right: 14px; }
+    .hero-pagination {
+      right: 18px;
+      top: auto;
+      bottom: 18px;
+      transform: none;
+      flex-direction: row;
+      gap: 7px;
+      padding: 7px;
+    }
+    .hero-thumb { width: 42px; height: 42px; }
   }
   @media (max-width: 700px) {
-    .hero-slides { inset: 6px; border-radius: 16px; }
-    .hero-pagination { right: 10px; gap: 9px; padding: 10px 8px; }
-    .hero-pagination span { height: 22px; }
+    .hero-slides { inset: 9px; border-radius: 16px; }
+    .hero-pagination { right: 12px; bottom: 12px; }
+    .hero-thumb { width: 36px; height: 36px; border-radius: 8px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero-pagination i { animation: none; transform: scaleY(0); }
-    .hero-pagination span:first-child i { transform: scaleY(1); }
+    .hero-pagination .hero-thumb,
+    .hero-pagination .hero-thumb i { animation: none; }
+    .hero-pagination .hero-thumb { opacity: .48; transform: none; }
+    .hero-pagination .hero-thumb:first-child { opacity: 1; }
+    .hero-pagination .hero-thumb:first-child i { opacity: 1; }
   }
 
 </style>
