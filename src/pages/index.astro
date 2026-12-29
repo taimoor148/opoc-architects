@@ -77,8 +77,8 @@ const types = [
         <a class="btn" href={wa}>Get a free consultation</a>
         <a class="btn ghost" href="#work">See our work</a>
       </div>
-      <div class="hero-pagination" aria-label="Project image numbers">
-        {work.map((w, i) => <span style={`--slide-delay:${i * 6}s`} aria-label={`Image ${i + 1}`}>{String(i + 1).padStart(2, "0")}</span>)}
+      <div class="hero-pagination" aria-label="Project image progress">
+        {work.map((w, i) => <span style={`--slide-delay:${i * 6}s`} aria-hidden="true"><i></i></span>)}
       </div>
     </section>
 
@@ -709,49 +709,73 @@ const types = [
   }
 
 
-  /* Numbered hero image navigation and quick 0.3s crossfades */
+  /* Slim animated project progress markers outside the hero frame */
+  .hero { overflow: visible; }
+  .hero-slides {
+    inset: 10px;
+    border-radius: 22px;
+    overflow: hidden;
+  }
   .hero-slides img {
     animation: hero-project-cycle 24s infinite;
     animation-delay: var(--slide-delay);
   }
   @keyframes hero-project-cycle {
-    0%, 1.25% { opacity: 0; transform: scale(1.025); }
-    2.5%, 23.75% { opacity: 1; transform: scale(1); }
+    0%, .833% { opacity: 0; transform: scale(1.025); }
+    1.667%, 24.167% { opacity: 1; transform: scale(1); }
     25%, 100% { opacity: 0; transform: scale(1); }
   }
   .hero-pagination {
     position: absolute;
-    z-index: 2;
-    right: 28px;
+    z-index: 3;
+    right: -48px;
     top: 50%;
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    gap: 14px;
+    gap: 11px;
+    padding: 14px 10px;
+    border: 1px solid #ffffff40;
+    border-radius: 30px;
+    background: #14181c55;
+    backdrop-filter: blur(12px);
   }
   .hero-pagination span {
     display: block;
-    color: #fff;
-    font: 600 12px/1 "Arial", sans-serif;
-    letter-spacing: .12em;
-    opacity: .38;
-    text-shadow: 0 1px 8px #0008;
-    animation: hero-number-cycle 24s infinite;
-    animation-delay: var(--slide-delay);
+    width: 4px;
+    height: 27px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #ffffff55;
   }
-  @keyframes hero-number-cycle {
-    0%, 1.25% { opacity: .38; }
-    2.5%, 23.75% { opacity: 1; }
-    25%, 100% { opacity: .38; }
+  .hero-pagination i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: #ffc928;
+    transform: scaleY(0);
+    transform-origin: top;
+    animation: hero-marker-cycle 24s infinite;
+    animation-delay: var(--slide-delay);
+    box-shadow: 0 0 12px #ffc92899;
+  }
+  @keyframes hero-marker-cycle {
+    0%, .833% { transform: scaleY(0); opacity: .3; }
+    1.667%, 24.167% { transform: scaleY(1); opacity: 1; }
+    25%, 100% { transform: scaleY(0); opacity: .3; }
+  }
+  @media (max-width: 900px) {
+    .hero-pagination { right: 14px; }
   }
   @media (max-width: 700px) {
-    .hero-pagination { right: 14px; top: 45%; gap: 12px; }
-    .hero-pagination span { font-size: 10px; }
+    .hero-slides { inset: 6px; border-radius: 16px; }
+    .hero-pagination { right: 10px; gap: 9px; padding: 10px 8px; }
+    .hero-pagination span { height: 22px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero-pagination span { animation: none; opacity: .38; }
-    .hero-pagination span:first-child { opacity: 1; }
+    .hero-pagination i { animation: none; transform: scaleY(0); }
+    .hero-pagination span:first-child i { transform: scaleY(1); }
   }
 
 </style>
