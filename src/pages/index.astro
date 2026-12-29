@@ -892,6 +892,51 @@ const types = [
     .hero-orbit:first-child i { opacity: 1; transform: scale(1); }
   }
 
+
+  /* Keep the hero at its previous dimensions; adjust only the other sections */
+  main > section.hero {
+    width: calc(100% - 4in);
+    min-height: calc(100svh - 4in);
+    margin: 2in auto;
+    border-radius: 28px;
+  }
+  main > section:not(.hero) {
+    width: calc(100% - 1in);
+    margin-left: auto !important;
+    margin-right: auto !important;
+    border-radius: 28px;
+  }
+  main > section.panel,
+  main > section.process,
+  main > section.intro,
+  main > section#work,
+  main > section.quote,
+  main > section.cta {
+    border-radius: 28px;
+  }
+  @media (max-width: 900px) {
+    main > section.hero {
+      width: calc(100% - 32px);
+      min-height: 78svh;
+      margin: 16px auto;
+    }
+    main > section:not(.hero) {
+      width: calc(100% - 24px);
+    }
+  }
+  @media (max-width: 700px) {
+    main > section.hero {
+      width: calc(100% - 16px);
+      min-height: 88svh;
+      margin: 6px auto;
+      border-radius: 20px;
+    }
+    main > section:not(.hero) {
+      width: calc(100% - 16px);
+      border-radius: 22px;
+    }
+  }
+
 </style>
 
 <script>
