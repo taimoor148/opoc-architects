@@ -683,6 +683,28 @@ const types = [
     .marquee { width: 100vw; }
   }
 
+
+  /* Restore the hero typography to its original bottom-left position */
+  .hero { text-align: left; }
+  .hero-copy {
+    display: block;
+    align-items: initial;
+    max-width: 1280px;
+    margin: auto;
+    text-align: left;
+  }
+  .hero-copy h1,
+  .hero-copy p {
+    margin-left: 0;
+    margin-right: auto;
+  }
+  .hero-copy h1 { max-width: 11ch; }
+  .hero-copy .btn.ghost { margin-left: 8px; }
+  @media (max-width: 700px) {
+    .hero-copy { text-align: left; }
+    .hero-copy .btn.ghost { margin-left: 0; }
+  }
+
 </style>
 
 <script>
