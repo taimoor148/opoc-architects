@@ -70,7 +70,7 @@ const types = [
 
   <main id="top">
     <section class="hero">
-      <img class="bg" src={work[2].img} alt="" fetchpriority="high" />
+      <img class="bg" src={work[0].img} alt="OPOC residential front elevation" fetchpriority="high" />
       <div class="hero-copy">
         <h1><span>Build it like</span> <span>you mean to</span> <span><em>live there.</em></span></h1>
         <p>Architecture, interiors and construction in Lahore and Islamabad, from first sketch to final handover.</p>
@@ -456,6 +456,145 @@ const types = [
   }
   .cards a.fade.in { transition: opacity .8s, translate .8s, flex .5s, box-shadow .3s, border-color .3s; }
   .process li.fade.in { transition: opacity .8s, translate .8s, transform .3s; }
+
+  /* mobile refinement: cleaner hero, balanced imagery and readable sections */
+  @media (max-width: 700px) {
+    .hero {
+      min-height: 88svh;
+      border-radius: 20px;
+      margin: 6px;
+    }
+    .hero .bg {
+      object-position: 58% center;
+    }
+    .hero::after {
+      background: linear-gradient(0deg, #0b0e1cf5 0%, #0b0e1c99 48%, #0b0e1c30 100%);
+    }
+    .hero-copy {
+      padding: 150px 18px 34px;
+    }
+    h1 {
+      font-size: clamp(3.25rem, 14vw, 5.4rem);
+      line-height: .88;
+      max-width: 10ch;
+    }
+    .hero p {
+      max-width: 34ch;
+      margin: 18px 0 22px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .hero .btn {
+      width: 100%;
+      max-width: 340px;
+      padding: 14px 18px;
+    }
+    .intro .side {
+      max-height: 290px;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .cards a, .cards a:hover {
+      height: 270px;
+      border-radius: 18px;
+    }
+    .cards span {
+      padding: 65px 18px 18px;
+    }
+    .cards b {
+      font-size: 2.35rem;
+    }
+    .cards small {
+      display: block;
+      max-width: 34ch;
+      font-size: .92rem;
+      line-height: 1.45;
+    }
+    .reveal {
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+    }
+    .show {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .show > .stage {
+      position: relative;
+      inset: auto;
+      top: auto;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      margin: 0;
+    }
+    .show > .stage img {
+      border-radius: 16px;
+      transform: none;
+    }
+    .show > .stage img.on {
+      transform: none;
+    }
+    .show .types {
+      padding: 0;
+      display: grid;
+      gap: 4px;
+    }
+    .show .types li, .show .types li:hover {
+      font-size: clamp(2.15rem, 10vw, 3.4rem);
+      line-height: 1;
+      text-shadow: none;
+    }
+    .strip {
+      padding-bottom: 56px;
+    }
+    .track figure {
+      width: 84vw;
+      margin-right: 14px;
+    }
+    .track figure:nth-child(even) {
+      margin-top: 24px;
+    }
+    .process {
+      padding: 0;
+    }
+    .process .wrap {
+      padding: 64px 18px;
+    }
+    .quote form {
+      grid-template-columns: 1fr;
+    }
+    .quote input, .quote select {
+      width: 100%;
+      min-height: 54px;
+    }
+    footer {
+      gap: 22px;
+    }
+    .giant {
+      font-size: clamp(6rem, 28vw, 10rem);
+    }
+    .chat-toggle {
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      padding: 12px 18px;
+    }
+  }
+  @media (max-width: 380px) {
+    .hero-copy {
+      padding-inline: 15px;
+    }
+    h1 {
+      font-size: clamp(3rem, 13.5vw, 4.2rem);
+    }
+    .nav {
+      top: 8px;
+    }
+    .cards a, .cards a:hover {
+      height: 245px;
+    }
+  }
+
 </style>
 
 <script>
