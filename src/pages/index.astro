@@ -78,7 +78,7 @@ const types = [
         <a class="btn ghost" href="#work">See our work</a>
       </div>
       <div class="hero-pagination" aria-label="Featured project image sequence">
-        {work.map((w, i) => <span class="hero-number" style={`--slide-delay:${i * 6}s`} aria-hidden="true"><b>{String(i + 1).padStart(2, "0")}</b><i></i></span>)}
+        {work.map((w, i) => <span class="hero-orbit" style={`--slide-delay:${i * 6}s`} aria-hidden="true"><i></i></span>)}
       </div>
     </section>
 
@@ -766,6 +766,130 @@ const types = [
     .hero-pagination .hero-number { opacity: .48; transform: none; }
     .hero-pagination .hero-number:first-child { opacity: 1; color: #ffc928; }
     .hero-pagination .hero-number:first-child i { opacity: 1; }
+  }
+
+
+  /* Rounded sections throughout, with the existing content sizing preserved */
+  main > section {
+    border-radius: 30px;
+    background: linear-gradient(145deg, #191d36, #11162b);
+    border: 1px solid #ffffff18;
+  }
+  main > section.panel {
+    border-radius: 30px;
+  }
+  main > section.process {
+    border-radius: 30px;
+    background: linear-gradient(145deg, #263fdf, #172cae);
+  }
+  main > section.cta {
+    border-radius: 30px;
+    background: linear-gradient(135deg, #2846f2, #182cae);
+  }
+  main > section.hero {
+    width: calc(100% - 2in);
+    min-height: calc(100svh - 2in);
+    margin: 1in auto;
+    border-radius: 32px;
+  }
+  main > section.intro,
+  main > section#work,
+  main > section.quote {
+    background: linear-gradient(145deg, #191d36, #11162b);
+    border: 1px solid #ffffff18;
+  }
+  .hero { overflow: visible; }
+  .hero-slides { border-radius: inherit; }
+  .hero-pagination {
+    right: -52px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    padding: 16px 12px;
+    border: 1px solid #ffffff30;
+    border-radius: 30px;
+    background: #101528c9;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 14px 36px #0006;
+  }
+  .hero-orbit {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    animation: hero-orbit-cycle 24s infinite;
+    animation-delay: var(--slide-delay);
+    opacity: .42;
+  }
+  .hero-orbit::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f4f2ff;
+    box-shadow: 0 0 0 4px #ffffff12;
+    transition: .3s ease;
+  }
+  .hero-orbit i {
+    position: absolute;
+    inset: 0;
+    border: 1px solid #ffc928;
+    border-radius: 50%;
+    transform: scale(.55);
+    opacity: 0;
+    box-shadow: 0 0 18px #ffc92880, inset 0 0 12px #ffc92835;
+    animation: hero-orbit-ring 24s infinite;
+    animation-delay: var(--slide-delay);
+  }
+  @keyframes hero-orbit-cycle {
+    0%, 1.25% { opacity: .42; transform: scale(.9); }
+    2.5%, 22.5% { opacity: 1; transform: scale(1.12); }
+    23.75%, 25%, 100% { opacity: .42; transform: scale(.9); }
+  }
+  @keyframes hero-orbit-ring {
+    0%, 1.25%, 23.75%, 25%, 100% { opacity: 0; transform: scale(.55); }
+    2.5%, 22.5% { opacity: 1; transform: scale(1); }
+  }
+  @media (max-width: 900px) {
+    main > section.hero {
+      width: calc(100% - 32px);
+      min-height: 82svh;
+      margin: 16px auto;
+    }
+    .hero-pagination {
+      right: 18px;
+      top: auto;
+      bottom: 18px;
+      transform: none;
+      flex-direction: row;
+      gap: 10px;
+      padding: 9px 13px;
+    }
+    .hero-orbit { width: 20px; height: 20px; }
+  }
+  @media (max-width: 700px) {
+    main > section { border-radius: 22px; }
+    main > section.hero {
+      width: calc(100% - 16px);
+      min-height: 88svh;
+      margin: 6px auto;
+      border-radius: 22px;
+    }
+    .hero-pagination { right: 12px; bottom: 12px; }
+    .hero-orbit { width: 18px; height: 18px; }
+    main > section.intro,
+    main > section#work,
+    main > section.quote { padding-left: 18px; padding-right: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-orbit, .hero-orbit i { animation: none; }
+    .hero-orbit { opacity: .42; }
+    .hero-orbit:first-child { opacity: 1; }
+    .hero-orbit:first-child i { opacity: 1; transform: scale(1); }
   }
 
 </style>
