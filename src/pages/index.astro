@@ -70,7 +70,7 @@ const types = [
 
   <main id="top">
     <section class="hero">
-      <img class="bg" src={work[0].img} alt="OPOC residential front elevation" fetchpriority="high" />
+      <div class="hero-slides" aria-hidden="true">{work.map((w, i) => <img src={w.img} alt="" class:list={{ active: i === 0 }} style={`--slide-delay:${i * 6}s`} fetchpriority={i === 0 ? "high" : "auto"} />)}</div>
       <div class="hero-copy">
         <h1><span>Build it like</span> <span>you mean to</span> <span><em>live there.</em></span></h1>
         <p>Architecture, interiors and construction in Lahore and Islamabad, from first sketch to final handover.</p>
@@ -456,6 +456,40 @@ const types = [
   }
   .cards a.fade.in { transition: opacity .8s, translate .8s, flex .5s, box-shadow .3s, border-color .3s; }
   .process li.fade.in { transition: opacity .8s, translate .8s, transform .3s; }
+
+  /* inset hero frame + rotating project photography */
+  .hero {
+    width: calc(100% - 4in);
+    min-height: calc(100svh - 4in);
+    margin: 2in auto;
+    border-radius: 28px;
+    isolation: isolate;
+  }
+  .hero-slides { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+  .hero-slides img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0; transform: scale(1.08);
+    animation: hero-project-cycle 24s infinite;
+    animation-delay: var(--slide-delay);
+  }
+  @keyframes hero-project-cycle {
+    0%, 4% { opacity: 0; transform: scale(1.08); }
+    8%, 25% { opacity: 1; transform: scale(1); }
+    29%, 100% { opacity: 0; transform: scale(.98); }
+  }
+  .hero::after { z-index: 0; }
+  .hero-copy { z-index: 1; }
+  @media (max-width: 900px) {
+    .hero { width: calc(100% - 32px); min-height: 78svh; margin: 16px auto; }
+  }
+  @media (max-width: 700px) {
+    .hero { width: calc(100% - 16px); min-height: 82svh; margin: 8px auto; }
+    .hero-slides img { object-position: 58% center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slides img { animation: none; opacity: 0; transform: none; }
+    .hero-slides img:first-child { opacity: 1; }
+  }
 
   /* mobile refinement: cleaner hero, balanced imagery and readable sections */
   @media (max-width: 700px) {
