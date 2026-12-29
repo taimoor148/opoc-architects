@@ -961,6 +961,30 @@ const types = [
     }
   }
 
+
+  /* Match the supplied reference screenshot: inset hero below the floating nav. */
+  main > section.hero {
+    width: calc(100% - clamp(32px, 9.4vw, 160px));
+    min-height: calc(100svh - 151px);
+    margin: 86px auto 65px;
+    border-radius: 28px;
+  }
+  @media (max-width: 900px) {
+    main > section.hero {
+      width: calc(100% - 32px);
+      min-height: calc(100svh - 120px);
+      margin: 76px auto 44px;
+    }
+  }
+  @media (max-width: 700px) {
+    main > section.hero {
+      width: calc(100% - 16px);
+      min-height: 78svh;
+      margin: 72px auto 24px;
+      border-radius: 20px;
+    }
+  }
+
 </style>
 
 <script>
